@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emeritus EDGE — Capability your board can measure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,560;9..144,650&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#081420;
+    --navy-900:#0B1D2E;
+    --navy-800:#132A3E;
+    --cream:#F7F5EE;
+    --cream-2:#EEE9DC;
+    --emerald:#00D97E;
+    --emerald-deep:#049A5B;
+    --ink:#0E1B26;
+    --fog:#5E7080;
+    --mist:#9FB2C2;
+    --line-dark:rgba(255,255,255,0.12);
+    --line-light:rgba(14,27,38,0.13);
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Inter', -apple-system, sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;display:inline-flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--emerald);display:inline-block;}
+  .eyebrow--light{color:var(--emerald);}
+  .eyebrow--dark{color:var(--emerald-deep);}
+
+  h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-0.01em;line-height:1.08;}
+  .accent{color:var(--emerald);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+  }
+
+  /* NAV */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,20,32,0.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-dark);}
+  .nav-inner{max-width:1080px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;}
+  .nav-brand{display:flex;align-items:center;gap:10px;color:var(--cream);}
+  .nav-mark{width:26px;height:26px;border:1.5px solid var(--emerald);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:650;font-size:14px;color:var(--emerald);}
+  .nav-brand-text{font-family:var(--mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:600;font-size:14px;padding:12px 22px;border-radius:100px;cursor:pointer;border:none;transition:transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;white-space:nowrap;}
+  .btn-primary{background:var(--emerald);color:var(--navy-950);}
+  .btn-primary:hover{background:#1CE795;transform:translateY(-1px);box-shadow:0 10px 24px -8px rgba(0,217,126,0.55);}
+  .btn-ghost{background:transparent;color:var(--cream);border:1px solid var(--line-dark);}
+  .btn-ghost:hover{border-color:var(--mist);background:rgba(255,255,255,0.04);}
+
+  /* HERO */
+  .hero{
+    background:radial-gradient(ellipse 900px 500px at 15% -10%, rgba(0,217,126,0.14), transparent 60%), linear-gradient(180deg, var(--navy-950), var(--navy-900) 60%);
+    color:var(--cream);padding:160px 0 80px;position:relative;overflow:hidden;
+  }
+  .hero-grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(var(--line-dark) 1px, transparent 1px), linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+    background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 20%, black, transparent);mask-image:radial-gradient(ellipse 70% 60% at 70% 20%, black, transparent);opacity:0.5;
+  }
+  .hero-content{position:relative;z-index:1;max-width:720px;}
+  .kicker-row{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px;}
+  .kicker-row span{font-family:var(--mono);font-size:13px;color:var(--mist);letter-spacing:0.02em;}
+  .kicker-row span b{color:var(--emerald);font-weight:600;}
+  .kicker-row .dot{color:#3E5568;}
+  .hero h1{font-size:clamp(34px, 5.2vw, 58px);margin:8px 0 20px;}
+  .hero p.lede{font-size:17.5px;line-height:1.6;color:var(--mist);max-width:560px;margin-bottom:36px;}
+  .hero-ctas{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:56px;}
+  .anim-in{opacity:0;transform:translateY(16px);animation:riseIn 0.8s cubic-bezier(.16,.84,.44,1) forwards;}
+  .anim-in.d1{animation-delay:0.05s;} .anim-in.d2{animation-delay:0.16s;} .anim-in.d3{animation-delay:0.27s;} .anim-in.d4{animation-delay:0.38s;}
+  @keyframes riseIn{to{opacity:1;transform:translateY(0);}}
+  .trust-row{position:relative;z-index:1;border-top:1px solid var(--line-dark);padding-top:24px;}
+  .trust-row span{font-family:var(--mono);font-size:13px;color:#B9C7D2;}
+  .trust-row span b{color:var(--emerald);font-weight:600;}
+
+  section{padding:96px 0;}
+  @media(max-width:640px){section{padding:64px 0;}}
+  .section-head{max-width:660px;margin-bottom:44px;}
+  .section-head h2{font-size:clamp(26px,3.6vw,38px);margin-top:14px;}
+  .section-head p{font-size:16px;color:var(--fog);margin-top:14px;line-height:1.7;}
+  .section-head p + p{margin-top:12px;}
+  .light-section{background:var(--cream);}
+  .dark-section{background:var(--navy-900);color:var(--cream);}
+  .dark-section .section-head p{color:var(--mist);}
+
+  /* PILLARS (detailed) */
+  .pillars{display:flex;flex-direction:column;gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);border-radius:16px;overflow:hidden;}
+  .pillar-row{background:var(--navy-950);padding:38px 36px;display:grid;grid-template-columns:36px 1fr;gap:26px;transition:background 0.25s;}
+  .pillar-row:hover{background:var(--navy-800);}
+  .pillar-num{font-family:var(--mono);font-size:12px;color:var(--emerald);letter-spacing:0.06em;padding-top:4px;}
+  .pillar-row h3{font-size:22px;color:var(--cream);margin-bottom:4px;}
+  .pillar-sub{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--emerald);margin-bottom:12px;}
+  .pillar-row p.desc{font-size:14.5px;line-height:1.65;color:var(--mist);max-width:640px;}
+  .pillar-row .solves{margin-top:16px;font-family:var(--mono);font-size:11.5px;letter-spacing:0.04em;text-transform:uppercase;color:#7F93A3;}
+  .pillar-row .solves b{color:var(--emerald);font-weight:600;}
+  .phone-mock{
+    margin-top:20px;width:150px;border:1.5px solid var(--line-dark);border-radius:20px;background:var(--navy-800);
+    padding:14px 12px;display:flex;flex-direction:column;gap:8px;
+  }
+  .phone-mock .dot-row{display:flex;justify-content:center;margin-bottom:2px;}
+  .phone-mock .notch{width:34px;height:5px;border-radius:4px;background:var(--line-dark);}
+  .phone-mock .row{height:9px;border-radius:4px;background:rgba(0,217,126,0.14);}
+  .phone-mock .row.short{width:60%;}
+  .phone-mock .card{height:34px;border-radius:8px;background:var(--navy-900);border:1px solid var(--line-dark);}
+  .phone-mock .caption{font-family:var(--mono);font-size:9.5px;color:#6E8497;text-align:center;margin-top:2px;letter-spacing:0.04em;text-transform:uppercase;}
+
+  /* JOURNEY — horizontal timeline */
+  .journey{position:relative;display:flex;align-items:flex-start;gap:0;}
+  .journey-step{
+    position:relative;flex:1;display:flex;flex-direction:column;align-items:flex-start;
+    padding-top:44px;padding-right:28px;
+  }
+  .journey-step:last-child{padding-right:0;}
+  .journey-track{
+    position:absolute;top:23px;left:0;right:0;height:1px;background:var(--line-light);
+  }
+  .journey-track-fill{
+    position:absolute;top:23px;left:0;height:1px;background:var(--emerald-deep);
+    width:calc(100% - 12px);
+  }
+  .journey-dot{
+    position:absolute;top:0;left:0;
+    width:46px;height:46px;border-radius:50%;background:var(--cream);color:var(--emerald-deep);
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:11px;
+    border:1.5px solid var(--emerald-deep);z-index:1;letter-spacing:0.02em;
+  }
+  .journey-step:last-child .journey-dot{background:var(--emerald-deep);color:var(--cream);}
+  .journey-tag{
+    display:block;font-family:var(--mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--emerald-deep);margin-bottom:8px;
+  }
+  .journey-body h3{font-size:20px;margin-bottom:8px;}
+  .journey-body p{font-size:14px;line-height:1.6;color:var(--fog);max-width:240px;}
+  @media(max-width:860px){
+    .journey{flex-direction:column;gap:36px;}
+    .journey-track,.journey-track-fill{display:none;}
+    .journey-step{padding-right:0;padding-left:64px;padding-top:2px;min-height:46px;}
+    .journey-dot{position:absolute;top:0;left:0;}
+    .journey-body p{max-width:none;}
+    .journey-step:not(:last-child)::after{
+      content:'';position:absolute;left:23px;top:50px;bottom:-36px;width:1px;background:var(--line-light);
+    }
+  }
+
+  /* MEASURE CHECKLIST */
+  .measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:640px){.measure-grid{grid-template-columns:1fr;}}
+  .measure-item{display:flex;align-items:center;gap:14px;background:var(--navy-800);border:1px solid var(--line-dark);border-radius:12px;padding:18px 20px;}
+  .measure-check{width:26px;height:26px;border-radius:50%;background:rgba(0,217,126,0.15);color:var(--emerald);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+  .measure-item span.label{font-size:14.5px;color:var(--cream);font-weight:500;}
+  .measure-closer{margin-top:36px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--mist);text-align:center;}
+
+  /* CATEGORY / COMPARE */
+  .category-lines{margin-bottom:36px;}
+  .category-lines .line{font-family:var(--serif);font-size:clamp(22px,3vw,30px);line-height:1.3;}
+  .category-lines .line.strike{color:var(--fog);}
+  .compare{border:1px solid var(--line-light);border-radius:14px;overflow:hidden;background:#fff;}
+  .compare-row{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;}
+  .compare-row + .compare-row{border-top:1px solid var(--line-light);}
+  .compare-row.head{background:var(--navy-900);color:var(--cream);}
+  .compare-cell{padding:18px 24px;display:flex;align-items:center;}
+  .compare-cell:not(:last-child){border-right:1px solid var(--line-light);}
+  .compare-row.head .compare-cell:not(:last-child){border-right:1px solid var(--line-dark);}
+  .compare-row .compare-cell:first-child{font-family:var(--mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--fog);background:var(--cream-2);}
+  .compare-row.head .compare-cell:first-child{background:transparent;}
+  .compare-row.head h4{font-family:var(--serif);font-size:16px;font-weight:600;}
+  .compare-row.head .compare-cell:nth-child(2) h4{color:var(--mist);}
+  .compare-row.head .compare-cell:nth-child(3) h4{color:var(--emerald);}
+  .compare-cell p{font-size:14px;line-height:1.5;color:var(--ink);}
+  .compare-row:not(.head) .compare-cell:nth-child(3){background:rgba(0,217,126,0.06);}
+  .compare-row:not(.head) .compare-cell:nth-child(3) p{font-weight:500;}
+  @media(max-width:760px){
+    .compare-row{grid-template-columns:1fr;}
+    .compare-cell:not(:last-child){border-right:none;border-bottom:1px solid var(--line-light);}
+    .compare-row .compare-cell:first-child{background:var(--navy-900);color:var(--cream);}
+  }
+  .category-close{margin-top:32px;max-width:560px;}
+  .category-close p{font-size:15.5px;line-height:1.65;color:var(--fog);}
+  .category-close p:first-child{font-weight:600;color:var(--ink);margin-bottom:8px;}
+
+  /* STATS + CASE STUDIES */
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);border-radius:16px;overflow:hidden;margin-bottom:56px;}
+  @media(max-width:760px){.stats-grid{grid-template-columns:1fr 1fr;}}
+  .stat-cell{padding:32px 24px;background:var(--navy-950);}
+  .stat-cell .kpi{font-family:var(--mono);font-weight:600;font-size:clamp(28px,3.2vw,36px);color:var(--emerald);}
+  .stat-cell .kpi-label{margin-top:8px;font-size:12.5px;color:var(--mist);line-height:1.4;}
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:900px){.case-grid{grid-template-columns:1fr;}}
+  .case-card{background:var(--navy-800);border:1px solid var(--line-dark);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;}
+  .case-tag{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--emerald);margin-bottom:12px;}
+  .case-metric{font-family:var(--mono);font-weight:600;font-size:22px;color:var(--cream);margin-bottom:10px;}
+  .case-card p.body{font-size:13.5px;color:var(--mist);line-height:1.6;margin-bottom:14px;}
+  .case-quote{font-family:var(--serif);font-style:italic;font-size:14px;color:#CBD8E2;border-left:2px solid var(--emerald-deep);padding-left:12px;margin-top:auto;line-height:1.5;}
+
+  /* PRICING */
+  .pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media(max-width:980px){.pricing-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.pricing-grid{grid-template-columns:1fr;}}
+  .tier{border:1px solid var(--line-light);border-radius:16px;background:#fff;padding:28px 24px;display:flex;flex-direction:column;position:relative;}
+  .tier.featured{background:var(--navy-900);color:var(--cream);border-color:var(--navy-900);transform:translateY(-8px);box-shadow:0 24px 48px -18px rgba(11,29,46,0.4);}
+  .tier-badge{position:absolute;top:-13px;left:24px;background:var(--emerald);color:var(--navy-950);font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;padding:5px 12px;border-radius:100px;}
+  .tier-name{font-family:var(--serif);font-size:20px;font-weight:650;margin-bottom:10px;}
+  .tier-desc{font-size:13.5px;color:var(--fog);line-height:1.55;margin-bottom:20px;min-height:52px;}
+  .tier.featured .tier-desc{color:var(--mist);}
+  .tier-list{list-style:none;border-top:1px solid var(--line-light);padding-top:16px;flex-grow:1;}
+  .tier.featured .tier-list{border-top:1px solid var(--line-dark);}
+  .tier-list li{font-size:13px;padding:6px 0;color:var(--ink);display:flex;gap:9px;align-items:flex-start;line-height:1.4;}
+  .tier.featured .tier-list li{color:#DCE5EC;}
+  .tier-list li::before{content:'—';color:var(--emerald-deep);flex-shrink:0;}
+  .tier.featured .tier-list li::before{color:var(--emerald);}
+  .tier-custom-note{font-size:13px;color:var(--fog);line-height:1.6;padding-top:16px;border-top:1px solid var(--line-light);margin-top:auto;}
+
+  /* FINAL CTA */
+  .final-cta{background:radial-gradient(ellipse 700px 400px at 85% 0%, rgba(0,217,126,0.16), transparent 60%), var(--navy-950);color:var(--cream);padding:100px 0 72px;text-align:center;}
+  .final-cta h2{font-size:clamp(28px,4.4vw,44px);max-width:640px;margin:18px auto 16px;}
+  .final-cta > .wrap > p.sub{font-size:15.5px;color:var(--mist);margin-bottom:34px;}
+  .final-checklist{max-width:460px;margin:0 auto 40px;text-align:left;display:flex;flex-direction:column;gap:14px;}
+  .final-checklist div{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--mist);line-height:1.5;}
+  .final-checklist span.mark{color:var(--emerald);flex-shrink:0;}
+  .final-cta .btn-primary{padding:16px 32px;font-size:15px;}
+
+  /* PARTNER LOGO STRIP */
+  .logo-strip{background:var(--navy-950);padding:52px 0;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);}
+  .logo-strip .strip-label{text-align:center;margin-bottom:28px;}
+  .logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media(max-width:760px){.logo-grid{grid-template-columns:repeat(2,1fr);}}
+  .logo-card{
+    background:var(--navy-900);border:1px solid var(--line-dark);border-radius:10px;
+    display:flex;align-items:center;justify-content:center;padding:20px 16px;min-height:64px;
+    transition:border-color 0.2s, background 0.2s;
+  }
+  .logo-card:hover{border-color:var(--emerald-deep);background:var(--navy-800);}
+  .logo-card span{font-family:var(--serif);font-size:16px;font-weight:600;color:#C6D3DD;letter-spacing:0.01em;text-align:center;}
+  .strip-cta{display:flex;justify-content:center;margin-top:32px;}
+
+  /* THOUGHT LEADER STRIP */
+  .leader-strip{padding:0 0 96px;}
+  .leader-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media(max-width:820px){.leader-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.leader-grid{grid-template-columns:1fr;}}
+  .leader-card{
+    background:var(--navy-950);border:1px solid var(--line-dark);border-radius:12px;padding:22px 22px;
+  }
+  .leader-avatar{
+    width:44px;height:44px;border-radius:50%;background:var(--navy-800);border:1px solid var(--line-dark);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:650;color:var(--emerald);
+    font-size:17px;margin-bottom:14px;
+  }
+  .leader-name{font-family:var(--serif);font-size:17px;font-weight:650;color:var(--cream);margin-bottom:6px;}
+  .leader-role{font-size:12.5px;line-height:1.55;color:var(--mist);}
+
+  /* PILLAR STAT BADGE (replaces "solves") */
+  .pillar-row .pillar-stat{
+    margin-top:18px;display:inline-flex;align-items:baseline;gap:8px;
+    font-family:var(--mono);font-size:13px;letter-spacing:0.02em;color:var(--emerald);
+    background:rgba(0,217,126,0.08);border:1px solid rgba(0,217,126,0.25);border-radius:8px;padding:8px 14px;
+  }
+
+  /* TIER PRICE */
+  .tier-price{font-family:var(--serif);font-size:30px;font-weight:650;color:var(--ink);margin-bottom:4px;}
+  .tier.featured .tier-price{color:var(--cream);}
+
+  footer{background:var(--navy-950);padding:32px 0;border-top:1px solid var(--line-dark);}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  .foot-inner span{font-family:var(--mono);font-size:11px;color:#5A6E7E;letter-spacing:0.04em;}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s cubic-bezier(.16,.84,.44,1), transform 0.7s cubic-bezier(.16,.84,.44,1);}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  :focus-visible{outline:2px solid var(--emerald);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="nav-mark">E</div>
+      <span class="nav-brand-text">Emeritus EDGE</span>
+    </div>
+    <a href="#contact" class="btn btn-primary">Book a Diagnostic</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-content">
+    <div class="eyebrow eyebrow--light anim-in d1">A capability system for the enterprise</div>
+    <div class="kicker-row anim-in d2">
+      <span><b>Credential.</b></span><span class="dot">·</span>
+      <span><b>Coach.</b></span><span class="dot">·</span>
+      <span><b>Masterclass.</b></span><span class="dot">·</span>
+      <span><b>Daily habit.</b></span>
+    </div>
+    <h1 class="anim-in d2">Leadership development your <span class="accent">board can measure.</span></h1>
+    <p class="lede anim-in d3">One integrated capability system that combines world-class learning, executive coaching, and continuous capability development — measured through a single ROI dashboard.</p>
+    <div class="hero-ctas anim-in d4">
+      <a href="#contact" class="btn btn-primary">Book a 45-Minute Capability Diagnostic</a>
+      <a href="Emeritus_EDGE_Brochure_2026.pdf" download class="btn btn-ghost">Download Brochure (PDF)</a>
+    </div>
+  </div>
+  <div class="wrap trust-row anim-in d4">
+    <span>Trusted by <b>2,000+</b> enterprises worldwide</span>
+  </div>
+</section>
+
+<!-- PARTNER LOGO STRIP -->
+<section class="logo-strip">
+  <div class="wrap">
+    <div class="strip-label reveal">
+      <div class="eyebrow eyebrow--light" style="justify-content:center;">85+ academic partners</div>
+    </div>
+    <div class="logo-grid reveal">
+      <div class="logo-card"><span>MIT Professional Education</span></div>
+      <div class="logo-card"><span>Wharton</span></div>
+      <div class="logo-card"><span>Columbia Business School</span></div>
+      <div class="logo-card"><span>MIT xPRO</span></div>
+      <div class="logo-card"><span>Stanford</span></div>
+      <div class="logo-card"><span>Berkeley Haas</span></div>
+      <div class="logo-card"><span>University of Cambridge</span></div>
+      <div class="logo-card"><span>London Business School</span></div>
+      <div class="logo-card"><span>Kellogg School of Management</span></div>
+    </div>
+    <div class="strip-cta reveal">
+      <a href="#system" class="btn btn-ghost">Explore the Programs</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="light-section">
+  <div class="wrap">
+    <div class="section-head reveal center" style="margin-left:auto;margin-right:auto;text-align:center;">
+      <div class="eyebrow eyebrow--dark" style="justify-content:center;">The system</div>
+      <h2>A capability system for the enterprise.</h2>
+      <p>Enterprise capability isn't built through isolated learning initiatives. It requires an integrated system that develops knowledge, changes behaviour, and reinforces learning over time.</p>
+      <p>Emeritus EDGE brings together four complementary experiences into one unified capability journey — helping organizations build future-ready leaders while measuring business impact every step of the way.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: FOUR EXPERIENCES -->
+<section class="dark-section" id="system">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow eyebrow--light">Four experiences. One capability system.</div>
+      <h2>How EDGE builds capability.</h2>
+    </div>
+
+    <div class="pillars reveal">
+      <div class="pillar-row">
+        <div class="pillar-num">01</div>
+        <div>
+          <h3>Credentialed Learning</h3>
+          <div class="pillar-sub">Learn from the world's leading universities.</div>
+          <p class="desc">Develop critical business capabilities through credentialed programs from globally recognized institutions including Wharton, MIT, Cambridge, Berkeley, Kellogg, Columbia, Stanford, and London Business School. From AI and leadership to finance, strategy, and digital marketing, every program is designed to build deep, practical expertise.</p>
+          <div class="pillar-stat">85+ academic partners</div>
+        </div>
+      </div>
+      <div class="pillar-row">
+        <div class="pillar-num">02</div>
+        <div>
+          <h3>Masterclasses</h3>
+          <div class="pillar-sub">Learn from global thought leaders.</div>
+          <p class="desc">Live, instructor-led 90-minute sessions designed around your business priorities. Led by world-class faculty and industry experts, masterclasses create alignment, inspire action, and equip leaders with practical frameworks they can apply immediately.</p>
+          <div class="pillar-stat">1,400+ global thought leaders</div>
+        </div>
+      </div>
+      <div class="pillar-row">
+        <div class="pillar-num">03</div>
+        <div>
+          <h3>Executive Coaching</h3>
+          <div class="pillar-sub">Turn learning into lasting behaviour change.</div>
+          <p class="desc">One-on-one coaching from ICF-certified and master coaches helps leaders apply new knowledge to real business challenges. From executive presence and strategic thinking to performance coaching and succession readiness, coaching accelerates measurable leadership growth.</p>
+          <div class="pillar-stat">ICF-certified + master coaches</div>
+        </div>
+      </div>
+      <div class="pillar-row">
+        <div class="pillar-num">04</div>
+        <div>
+          <h3>Emeritus Insights</h3>
+          <div class="pillar-sub">Learn in minutes. Lead for a lifetime.</div>
+          <p class="desc">Keep capability growing every day with bite-sized learning from globally recognized faculty, bestselling authors, and industry experts. With over 5,000 short lessons, Emeritus Insights reinforces learning long after formal programs end, making capability development part of everyday work.</p>
+          <div class="pillar-stat">5,000+ bite-sized lessons</div>
+          <div class="phone-mock">
+            <div class="dot-row"><div class="notch"></div></div>
+            <div class="row short" style="width:70%;height:11px;margin-bottom:2px;"></div>
+            <div class="card"></div>
+            <div class="card"></div>
+            <div class="row short"></div>
+            <div class="caption">Insights app preview</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="leader-strip">
+      <div class="section-head reveal" style="margin-top:72px;margin-bottom:32px;">
+        <div class="eyebrow eyebrow--light">1,400+ global thought leaders</div>
+        <h2 style="font-size:clamp(22px,3vw,32px);">Learn from the people shaping the field.</h2>
+      </div>
+      <div class="leader-grid reveal">
+        <div class="leader-card">
+          <div class="leader-avatar">LH</div>
+          <div class="leader-name">Lauren Houghton</div>
+          <div class="leader-role">Adjunct Professor, UNITAR Malaysia &amp; Faculty, Duke Corporate Education — former APAC Director, Microsoft</div>
+        </div>
+        <div class="leader-card">
+          <div class="leader-avatar">BS</div>
+          <div class="leader-name">Ben Shenoy</div>
+          <div class="leader-role">Visiting Professor of Psychological &amp; Behavioral Science, London School of Economics — author, speaker, educator</div>
+        </div>
+        <div class="leader-card">
+          <div class="leader-avatar">SL</div>
+          <div class="leader-name">Sharon Longridge</div>
+          <div class="leader-role">Affiliate, Monash Business School — C-suite Executive Presence coach, Leadium</div>
+        </div>
+        <div class="leader-card">
+          <div class="leader-avatar">AN</div>
+          <div class="leader-name">Alvin Ng</div>
+          <div class="leader-role">Adjunct Associate Professor, Sasin School of Management — former VP &amp; GM, Johnson Controls</div>
+        </div>
+        <div class="leader-card">
+          <div class="leader-avatar">PS</div>
+          <div class="leader-name">Parminder Singh</div>
+          <div class="leader-role">Board Member, TiE Singapore — former COO, Tatler Asia &amp; former Chief Digital Officer, MediaCorp</div>
+        </div>
+        <div class="leader-card">
+          <div class="leader-avatar">KC</div>
+          <div class="leader-name">Keith B. Carter</div>
+          <div class="leader-role">Awarded Professor of Computer Science &amp; Founding Director, National University of Singapore FinTech Lab</div>
+        </div>
+      </div>
+      <div class="strip-cta reveal">
+        <a href="#proof" class="btn btn-ghost">Explore More</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="light-section" id="journey">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow eyebrow--dark">The capability journey</div>
+      <h2>A capability journey that compounds.</h2>
+      <p>Every learning experience builds on the previous one.</p>
+    </div>
+    <div class="journey reveal">
+      <div class="journey-track"></div>
+      <div class="journey-track-fill"></div>
+      <div class="journey-step">
+        <div class="journey-dot">M1</div>
+        <div class="journey-body">
+          <span class="journey-tag">Month 1</span>
+          <h3>Ignite</h3>
+          <p>A live masterclass aligns leaders around the strategic priorities and creates momentum.</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-dot">2–5</div>
+        <div class="journey-body">
+          <span class="journey-tag">Months 2–5</span>
+          <h3>Credential</h3>
+          <p>Participants earn globally recognized university credentials that build shared capability across the organization.</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-dot">3–9</div>
+        <div class="journey-body">
+          <span class="journey-tag">Months 3–9</span>
+          <h3>Apply</h3>
+          <p>Executive coaching helps leaders apply learning to real business challenges while tracking measurable progress.</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-dot">✓</div>
+        <div class="journey-body">
+          <span class="journey-tag">Always on</span>
+          <h3>Sustain</h3>
+          <p>Daily learning through Emeritus Insights reinforces capability across the workforce and supports continuous development.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: MEASURE WHAT MATTERS -->
+<section class="dark-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow eyebrow--light">Measure what matters</div>
+      <h2>One unified ROI dashboard.</h2>
+      <p>EDGE connects every learning experience through one unified ROI dashboard. Track business outcomes including:</p>
+    </div>
+    <div class="measure-grid reveal">
+      <div class="measure-item"><div class="measure-check">✓</div><span class="label">Certification rates</span></div>
+      <div class="measure-item"><div class="measure-check">✓</div><span class="label">Goal attainment</span></div>
+      <div class="measure-item"><div class="measure-check">✓</div><span class="label">Capability growth</span></div>
+      <div class="measure-item"><div class="measure-check">✓</div><span class="label">Retention lift</span></div>
+      <div class="measure-item"><div class="measure-check">✓</div><span class="label">Internal promotion rates</span></div>
+      <div class="measure-item"><div class="measure-check">✓</div><span class="label">Cost per learning hour</span></div>
+    </div>
+    <div class="measure-closer reveal">Because capability should be measurable — not assumed.</div>
+  </div>
+</section>
+
+<!-- SECTION 6: A DIFFERENT CATEGORY -->
+<section class="light-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow eyebrow--dark">A different category</div>
+    </div>
+    <div class="category-lines reveal">
+      <div class="line strike">Content platforms rent you a library.</div>
+      <div class="line">Emeritus EDGE builds capability.</div>
+    </div>
+    <div class="compare reveal">
+      <div class="compare-row head">
+        <div class="compare-cell"></div>
+        <div class="compare-cell"><h4>Traditional Content Libraries</h4></div>
+        <div class="compare-cell"><h4>Emeritus EDGE</h4></div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">What you buy</div>
+        <div class="compare-cell"><p>Licenses to a content catalogue</p></div>
+        <div class="compare-cell"><p>An integrated capability system</p></div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">How it's delivered</div>
+        <div class="compare-cell"><p>Self-directed learning</p></div>
+        <div class="compare-cell"><p>Guided capability journeys</p></div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">The credential</div>
+        <div class="compare-cell"><p>Platform certificates</p></div>
+        <div class="compare-cell"><p>Credentials from leading universities</p></div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">What's measured</div>
+        <div class="compare-cell"><p>Logins and completion rates</p></div>
+        <div class="compare-cell"><p>Capability growth and business outcomes</p></div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">Vendors</div>
+        <div class="compare-cell"><p>Multiple learning vendors</p></div>
+        <div class="compare-cell"><p>One integrated partner</p></div>
+      </div>
+    </div>
+    <div class="category-close reveal">
+      <p>We're not a bigger content library.</p>
+      <p>We're a different category — designed to help enterprises build measurable capability, not simply deliver learning content.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: TRUSTED BY -->
+<section class="dark-section" id="proof">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow eyebrow--light">The proof</div>
+      <h2>Trusted by leading enterprises worldwide.</h2>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat-cell"><div class="kpi">90%</div><div class="kpi-label">of Fortune 500 companies have learned with Emeritus</div></div>
+      <div class="stat-cell"><div class="kpi">2,000+</div><div class="kpi-label">enterprise customers globally</div></div>
+      <div class="stat-cell"><div class="kpi">94%</div><div class="kpi-label">report positive capability impact</div></div>
+      <div class="stat-cell"><div class="kpi">87%</div><div class="kpi-label">of managers successfully certified</div></div>
+    </div>
+    <div class="case-grid reveal">
+      <div class="case-card">
+        <div class="case-tag">Financial Services</div>
+        <div class="case-metric">&lt; 3 weeks</div>
+        <p class="body">A Fortune 500 bank deployed leadership capability with no six-month RFP — Wharton certification, 40 coaching hours, and Insights.</p>
+        <p class="case-quote">"The only programme we could deploy without a six-month procurement cycle."</p>
+      </div>
+      <div class="case-card">
+        <div class="case-tag">Healthcare</div>
+        <div class="case-metric">40 countries</div>
+        <p class="body">A multi-tiered academy — masterclasses plus certificates for every level — built one strategic language from graduates to executives.</p>
+        <p class="case-quote">"After the first masterclass, our VP of Strategy asked when we could do three more."</p>
+      </div>
+      <div class="case-card">
+        <div class="case-tag">Professional Services</div>
+        <div class="case-metric">5 gaps closed</div>
+        <p class="body">A Fortune 50 firm closed five capability gaps with one integrated programme: 100 certifications, 6 masterclasses, 280 coaching hours.</p>
+        <p class="case-quote">"The ROI dashboard changed the conversation with our CFO."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: ENGAGEMENT MODELS -->
+<section class="light-section" id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow eyebrow--dark">Getting started</div>
+      <h2>Flexible engagement models for every stage of capability development.</h2>
+    </div>
+    <div class="pricing-grid reveal">
+      <div class="tier">
+        <div class="tier-name">Essentials</div>
+        <div class="tier-price">$100K</div>
+        <div class="tier-desc">The foundation for confident, effective leadership.</div>
+        <ul class="tier-list">
+          <li>30 University Courses</li>
+          <li>1 Masterclass</li>
+          <li>50 Coaching Hours</li>
+          <li>1,000 Insights Licenses</li>
+          <li>Basic ROI Dashboard</li>
+        </ul>
+      </div>
+      <div class="tier featured">
+        <div class="tier-badge">Most popular</div>
+        <div class="tier-name">Develop</div>
+        <div class="tier-price">$250K</div>
+        <div class="tier-desc">Expand leadership capability across teams.</div>
+        <ul class="tier-list">
+          <li>80 University Courses</li>
+          <li>3 Masterclasses</li>
+          <li>150 Coaching Hours</li>
+          <li>5,000 Insights Licenses</li>
+          <li>AI-Driven Insights</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-name">Growth</div>
+        <div class="tier-price">$500K</div>
+        <div class="tier-desc">Elevate leaders to think strategically across functions.</div>
+        <ul class="tier-list">
+          <li>175 University Courses</li>
+          <li>6 Masterclasses</li>
+          <li>300 Coaching Hours</li>
+          <li>Unlimited Insights</li>
+          <li>Full ROI Dashboard</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tier-name">Enterprise</div>
+        <div class="tier-price">Custom</div>
+        <div class="tier-desc">Custom capability journeys designed around enterprise transformation.</div>
+        <div class="tier-custom-note">Scoped 1:1 with your talent team during the Capability Diagnostic.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <div class="wrap">
+    <div class="eyebrow eyebrow--light reveal" style="justify-content:center;">Ready when you are</div>
+    <h2 class="reveal">Ready to build capability your board can measure?</h2>
+    <p class="sub reveal">Every engagement begins with a 45-minute Capability Diagnostic. Together, we'll:</p>
+    <div class="final-checklist reveal">
+      <div><span class="mark">✔</span>Assess capability gaps</div>
+      <div><span class="mark">✔</span>Identify priority leadership needs</div>
+      <div><span class="mark">✔</span>Design the right capability journey</div>
+      <div><span class="mark">✔</span>Launch your first cohort in as little as three weeks</div>
+    </div>
+    <a href="mailto:kenneth.dcunha@emeritus.org" class="btn btn-primary reveal">Book Your Capability Diagnostic</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>EMERITUS EDGE — LEARN. FROM THE WORLD'S BEST.</span>
+    <span><a href="Emeritus_EDGE_Brochure_2026.pdf" download style="color:inherit;">DOWNLOAD BROCHURE</a> · KENNETH.DCUNHA@EMERITUS.ORG</span>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){ entry.target.classList.add('visible'); io.unobserve(entry.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
